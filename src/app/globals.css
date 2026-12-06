@@ -1,0 +1,222 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-heading: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-band: var(--band);
+  --color-ink-accent: var(--ink-accent);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Light mode. Orange fills keep charcoal text. Orange used as text is darkened to pass WCAG AA. */
+:root {
+  color-scheme: light;
+  --background: #f6f3ee;
+  --foreground: #1a1614;
+  --card: #fffdfb;
+  --card-foreground: #1a1614;
+  --popover: #fffdfb;
+  --popover-foreground: #1a1614;
+  --primary: #ff5e28;
+  --primary-foreground: #1a0c08;
+  --secondary: #efe8e0;
+  --secondary-foreground: #1a1614;
+  --muted: #efe8e0;
+  --muted-foreground: #5c534c;
+  --accent: #ffe8df;
+  --accent-foreground: #1a1614;
+  --ink-accent: #9a3412;
+  --destructive: #b42318;
+  --border: #e4dbd2;
+  --input: #fffdfb;
+  --ring: #9a3412;
+  --band: #c81d25;
+  --scoreboard: #fffdfb;
+  --scoreboard-foreground: #1a1614;
+  --live-square: #fff1ea;
+  --trophy: #fff6e8;
+  --trophy-foreground: #3f2a12;
+  --chart-1: #ff5e28;
+  --chart-2: #c81d25;
+  --chart-3: #9a3412;
+  --chart-4: #5c534c;
+  --chart-5: #1a1614;
+  --radius: 0.9rem;
+  --sidebar: #fffdfb;
+  --sidebar-foreground: #1a1614;
+  --sidebar-primary: #ff5e28;
+  --sidebar-primary-foreground: #1a0c08;
+  --sidebar-accent: #efe8e0;
+  --sidebar-accent-foreground: #1a1614;
+  --sidebar-border: #e4dbd2;
+  --sidebar-ring: #9a3412;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #0b0f14;
+  --foreground: #f4efe8;
+  --card: #141a22;
+  --card-foreground: #f4efe8;
+  --popover: #161d27;
+  --popover-foreground: #f4efe8;
+  --primary: #ff5e28;
+  --primary-foreground: #1a0c08;
+  --secondary: #1c2430;
+  --secondary-foreground: #f4efe8;
+  --muted: #1c2430;
+  --muted-foreground: #c4bbb3;
+  --accent: #2a211c;
+  --accent-foreground: #f4efe8;
+  --ink-accent: #ff5e28;
+  --destructive: #ff8d7a;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: #1c2430;
+  --ring: #ff5e28;
+  --band: #e23b45;
+  --scoreboard: #10161e;
+  --scoreboard-foreground: #f4efe8;
+  --live-square: #3a2218;
+  --trophy: #2c2416;
+  --trophy-foreground: #f8edd4;
+  --chart-1: #ff5e28;
+  --chart-2: #e23b45;
+  --chart-3: #f4efe8;
+  --chart-4: #c4bbb3;
+  --chart-5: #1c2430;
+  --sidebar: #141a22;
+  --sidebar-foreground: #f4efe8;
+  --sidebar-primary: #ff5e28;
+  --sidebar-primary-foreground: #1a0c08;
+  --sidebar-accent: #1c2430;
+  --sidebar-accent-foreground: #f4efe8;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: #ff5e28;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  h1, h2, h3, .font-heading {
+    font-family: var(--font-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+  .font-score {
+    font-family: var(--font-jetbrains), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: color-mix(in srgb, #ff5e28 35%, transparent);
+  }
+}
+
+.board-scroll {
+  overflow: auto;
+  max-height: min(70dvh, 760px);
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+  overscroll-behavior: contain;
+}
+.board-scroll thead th {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+}
+.board-scroll tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+.board-scroll thead th:first-child {
+  left: 0;
+  z-index: 4;
+}
+
+.team-band {
+  height: 8px;
+  background: var(--band);
+}
+
+.scoreboard {
+  background:
+    radial-gradient(700px 180px at 80% -40%, color-mix(in srgb, #ff5e28 22%, transparent), transparent 60%),
+    var(--scoreboard);
+  color: var(--scoreboard-foreground);
+  border: 1px solid var(--border);
+  border-radius: 1.35rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+.live-square {
+  background: var(--live-square) !important;
+  color: var(--scoreboard-foreground) !important;
+  box-shadow:
+    0 0 0 1.5px #ff5e28,
+    0 0 22px color-mix(in srgb, #ff5e28 55%, transparent);
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+.mine-square {
+  outline: 2px solid #ff5e28;
+  outline-offset: 1px;
+}
+
+@keyframes live-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1.5px #ff5e28, 0 0 16px color-mix(in srgb, #ff5e28 45%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 1.5px #ff5e28, 0 0 28px color-mix(in srgb, #ff5e28 15%, transparent);
+  }
+}
